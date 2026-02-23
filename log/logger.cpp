@@ -36,7 +36,7 @@ void Logger::run()
             }
         }
         if (!message.empty())
-            std::cout << message << std::endl; 
+            std::cout << message << std::flush; 
 
         boost::this_thread::sleep_for(boost::chrono::milliseconds(50)); 
     }

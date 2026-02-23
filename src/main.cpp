@@ -10,15 +10,15 @@ class Test
 
         Test(Logger *logger_instance) : log(logger_instance, "Test", INFO)
         {
-            this->thread = boost::thread(&Test::run, this);
+            thread = boost::thread(&Test::run, this);
         }
         void run()
         {
             int cont = 0;
             for (;;)
             {
-                this->log.log_print(INFO, "Test message " + std::to_string(cont++));
-                boost::this_thread::sleep_for(boost::chrono::milliseconds(100));
+                log.log_print(INFO, "test message num %d", cont++);
+                boost::this_thread::sleep_for(boost::chrono::milliseconds(1000));
             }
         }
     private:

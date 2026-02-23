@@ -1,4 +1,5 @@
 #include "log.hpp"
+#include <cstdarg>
 
 Log::Log(Logger *logger_instance, const std::string& name, log_level level)
 {
@@ -17,10 +18,3 @@ void Log::set_level(log_level new_level)
     this->level = new_level;
 }
 
-void Log::log_print(log_level level, const std::string& message)
-{
-   if ((this->logger_instance != nullptr) && (level >= this->level))
-   {
-        logger_instance->print("[" + name + "] " + message);
-   }
-}   
